@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How We Work — Weftlead</title>
+<meta name="description" content="Weftlead's 6-phase outbound process for B2B SaaS companies. From discovery to qualified demos in 14 days.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+/* TIMELINE */
+.timeline-wrap { position:relative; max-width:960px; margin:0 auto; }
+.tl-spine {
+  position:absolute; left:50%; transform:translateX(-50%);
+  top:0; bottom:0; width:2px;
+  background:linear-gradient(to bottom,transparent,var(--teal) 6%,var(--blue) 94%,transparent);
+}
+.tl-item {
+  display:grid; grid-template-columns:1fr 72px 1fr;
+  margin-bottom:0; position:relative;
+}
+.tl-left  { padding:0 40px 60px 0; text-align:right; }
+.tl-right { padding:0 0 60px 40px; }
+.tl-mid   { display:flex; flex-direction:column; align-items:center; }
+.tl-dot {
+  width:54px; height:54px; border-radius:50%;
+  background:var(--navy); border:2px solid var(--line-2);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Sora',sans-serif; font-weight:800; font-size:15px; color:var(--muted);
+  flex-shrink:0; z-index:2; position:relative;
+  transition:border-color .4s, color .4s, box-shadow .4s, background .4s;
+}
+.tl-item.in .tl-dot {
+  border-color:var(--teal); color:var(--teal);
+  background:rgba(0,212,170,.06);
+  box-shadow:0 0 0 6px rgba(0,212,170,.07), 0 0 0 12px rgba(0,212,170,.03);
+}
+.tl-seg { flex:1; width:2px; background:var(--line); }
+
+/* phase cards */
+.phase-card {
+  background:var(--panel); border:1px solid var(--line); border-radius:16px;
+  padding:26px 24px; text-align:left;
+  transition:border-color .3s, transform .3s, box-shadow .3s;
+}
+.phase-card:hover { border-color:rgba(0,212,170,.35); transform:translateY(-4px); box-shadow:0 18px 44px rgba(0,0,0,.4); }
+.phase-label {
+  font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--teal); margin-bottom:10px;
+}
+.phase-card h3 { font-size:19px; margin-bottom:10px; }
+.phase-card p { font-size:14px; line-height:1.7; color:var(--muted); }
+.phase-card ul { list-style:none; margin-top:14px; display:flex; flex-direction:column; gap:7px; }
+.phase-card ul li { font-size:13.5px; color:var(--muted); display:flex; gap:8px; align-items:flex-start; }
+.phase-card ul li::before { content:"›"; color:var(--teal); flex-shrink:0; font-weight:700; }
+.tl-empty { padding:0 40px 60px; }
+
+/* outcome grid */
+.outcome-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:48px; }
+.oc {
+  border:1px solid var(--line); border-radius:14px; padding:28px 22px;
+  background:var(--panel); text-align:center;
+  transition:transform .3s, border-color .3s;
+}
+.oc:hover { transform:translateY(-4px); border-color:rgba(65,131,244,.4); }
+.oc-n { font-family:'Sora',sans-serif; font-size:40px; font-weight:800; margin-bottom:8px; }
+.oc-l { font-size:14px; color:var(--muted); line-height:1.5; }
+
+/* tools */
+.tools-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:44px; }
+.tool {
+  border:1px solid var(--line); border-radius:12px; padding:18px 16px;
+  background:var(--panel); display:flex; align-items:center; gap:11px;
+  font-size:13.5px; font-weight:500;
+  transition:border-color .2s, background .2s, transform .2s;
+}
+.tool:hover { border-color:rgba(0,212,170,.3); background:rgba(0,212,170,.04); transform:translateY(-3px); }
+.tool-dot { width:9px; height:9px; border-radius:50%; background:var(--grad); flex-shrink:0; }
+
+/* faq */
+.faq-list { max-width:740px; margin:44px auto 0; }
+.faq-item { border-bottom:1px solid var(--line); }
+.faq-q {
+  width:100%; background:none; border:none; color:var(--text);
+  font-family:'Sora',sans-serif; font-size:17px; font-weight:600;
+  text-align:left; padding:22px 0; cursor:pointer;
+  display:flex; justify-content:space-between; align-items:center;
+  transition:color .2s;
+}
+.faq-q:hover { color:var(--teal); }
+.faq-icon { font-size:20px; color:var(--teal); flex-shrink:0; transition:transform .35s cubic-bezier(.16,1,.3,1); }
+.faq-a { font-size:15px; line-height:1.75; color:var(--muted); max-height:0; overflow:hidden; transition:max-height .45s ease, padding .3s; }
+.faq-item.open .faq-icon { transform:rotate(45deg); }
+.faq-item.open .faq-a { max-height:300px; padding-bottom:22px; }
+
+@media (max-width:760px) {
+  .tl-spine { left:27px; }
+  .tl-item { grid-template-columns:54px 1fr; }
+  .tl-left, .tl-empty { display:none; }
+  .tl-right { padding:0 0 36px 22px; }
+  .tl-mid { grid-row:span 1; }
+  .outcome-grid { grid-template-columns:1fr 1fr; }
+  .tools-grid { grid-template-columns:1fr 1fr; }
+}
+@media (max-width:500px) {
+  .outcome-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+<canvas id="netCanvas"></canvas>
+
+<header id="mainHeader">
+  <nav>
+    <a href="index.html" class="logo">
+      <svg class="logo-svg" viewBox="0 0 40 40" fill="none">
+        <defs><linearGradient id="lg" x1="0" y1="40" x2="40" y2="0">
+          <stop offset="0" stop-color="#4183F4"/><stop offset="1" stop-color="#00D4AA"/>
+        </linearGradient></defs>
+        <rect x="3" y="21" width="9" height="17" rx="3" transform="rotate(-33 7 29)" fill="url(#lg)" opacity=".8"/>
+        <rect x="15" y="12" width="9" height="26" rx="3" transform="rotate(-33 19 25)" fill="url(#lg)"/>
+        <rect x="25" y="4" width="9" height="22" rx="3" transform="rotate(-33 29 15)" fill="url(#lg)" opacity=".9"/>
+        <circle cx="32" cy="5" r="3.2" fill="#00D4AA"/>
+      </svg>
+      weftlead
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="how-we-work.html" class="active">How We Work</a></li>
+      <li><a href="why-us.html">Why Us</a></li>
+    </ul>
+    <a href="https://www.instagram.com/weftlead.26" target="_blank" rel="noopener" class="nav-dm">DM US ↗</a>
+  </nav>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow reveal">How We Work</span>
+    <h1 class="reveal">Your pipeline, built<br><span class="grad-text">step by step.</span></h1>
+    <p class="reveal">No black boxes. No vague promises. Here's exactly what happens from the day you say yes — to the day your first qualified demo lands on your calendar.</p>
+    <div class="badges stagger">
+      <div class="badge"><span class="tick">✓</span>B2B SaaS only</div>
+      <div class="badge"><span class="tick">✓</span>Dedicated strategist</div>
+      <div class="badge"><span class="tick">✓</span>First demo within 14 days</div>
+      <div class="badge"><span class="tick">✓</span>Full CRM integration</div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">The Weftlead Method</span>
+      <h2>Six phases. One predictable system.</h2>
+      <p>Every engagement follows the same proven process — adapted to your product, your market, and your team.</p>
+    </div>
+
+    <div class="timeline-wrap">
+      <div class="tl-spine"></div>
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="phase-card">
+            <div class="phase-label">Phase 01 · Day 1–3</div>
+            <h3>Discovery & Strategy</h3>
+            <p>We get on a call to understand your product, your best customers, and where your pipeline is leaking. From this we build the strategy.</p>
+            <ul><li>ICP definition workshop</li><li>Competitive landscape review</li><li>Current funnel audit</li><li>Goal & KPI alignment</li></ul>
+          </div>
+        </div>
+        <div class="tl-mid"><div class="tl-dot">01</div><div class="tl-seg"></div></div>
+        <div class="tl-empty"></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-empty"></div>
+        <div class="tl-mid"><div class="tl-dot">02</div><div class="tl-seg"></div></div>
+        <div class="tl-right">
+          <div class="phase-card">
+            <div class="phase-label">Phase 02 · Day 3–7</div>
+            <h3>ICP Research & List Build</h3>
+            <p>We map your ideal customer profile and hand-build a targeted list — no purchased databases, no recycled contacts.</p>
+            <ul><li>Firmographic targeting by size, industry & stack</li><li>Buying intent signal analysis</li><li>Decision-maker identification</li><li>Full contact data verification</li></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="phase-card">
+            <div class="phase-label">Phase 03 · Day 7–10</div>
+            <h3>Copy & Sequence Build</h3>
+            <p>We write email and LinkedIn sequences in your brand voice — researched, personalized, approved by you before a single send.</p>
+            <ul><li>3–5 email sequence per persona</li><li>LinkedIn connection + message cadence</li><li>A/B subject line variants</li><li>Client approval round</li></ul>
+          </div>
+        </div>
+        <div class="tl-mid"><div class="tl-dot">03</div><div class="tl-seg"></div></div>
+        <div class="tl-empty"></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-empty"></div>
+        <div class="tl-mid"><div class="tl-dot">04</div><div class="tl-seg"></div></div>
+        <div class="tl-right">
+          <div class="phase-card">
+            <div class="phase-label">Phase 04 · Day 10–14</div>
+            <h3>Launch & Outreach</h3>
+            <p>Campaigns go live. We monitor deliverability, open rates, and replies in real time — adjusting daily based on what's working.</p>
+            <ul><li>Domain warm-up & health checks</li><li>Multi-channel send cadence</li><li>Daily reply monitoring</li><li>Live performance dashboard</li></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="phase-card">
+            <div class="phase-label">Phase 05 · Week 3+</div>
+            <h3>Qualify & Book</h3>
+            <p>We manage every reply — qualifying intent, handling objections, and booking demos directly into your calendar. Your AE only sees qualified meetings.</p>
+            <ul><li>Lead intent scoring</li><li>Objection handling</li><li>Calendar booking via your tool</li><li>Pre-call brief sent before each demo</li></ul>
+          </div>
+        </div>
+        <div class="tl-mid"><div class="tl-dot">05</div><div class="tl-seg"></div></div>
+        <div class="tl-empty"></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-empty"></div>
+        <div class="tl-mid"><div class="tl-dot">06</div></div>
+        <div class="tl-right">
+          <div class="phase-card">
+            <div class="phase-label">Phase 06 · Monthly</div>
+            <h3>Report & Optimize</h3>
+            <p>Every month we review the full funnel with you — what worked, what didn't, and where we double down next month.</p>
+            <ul><li>Full funnel metrics report</li><li>Reply rate & demo rate breakdown</li><li>Sequence iteration based on data</li><li>ICP refinement as you close deals</li></ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- OUTCOMES -->
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">What you get</span>
+      <h2>The system delivers results, not reports.</h2>
+    </div>
+    <div class="outcome-grid stagger">
+      <div class="oc"><div class="oc-n grad-text">14</div><div class="oc-l">Days to first qualified demo on your calendar</div></div>
+      <div class="oc"><div class="oc-n grad-text">100%</div><div class="oc-l">Demos pre-qualified before reaching your AE</div></div>
+      <div class="oc"><div class="oc-n grad-text">3x</div><div class="oc-l">More pipeline from the same sales headcount</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Our stack</span>
+      <h2>Tools we use to build your system.</h2>
+    </div>
+    <div class="tools-grid stagger">
+      <div class="tool"><div class="tool-dot"></div>Apollo.io — Prospecting</div>
+      <div class="tool"><div class="tool-dot"></div>Instantly — Email Sending</div>
+      <div class="tool"><div class="tool-dot"></div>Sales Navigator — Outreach</div>
+      <div class="tool"><div class="tool-dot"></div>HubSpot / Pipedrive — CRM</div>
+      <div class="tool"><div class="tool-dot"></div>Lemlist — Personalization</div>
+      <div class="tool"><div class="tool-dot"></div>Clay — Data Enrichment</div>
+      <div class="tool"><div class="tool-dot"></div>Calendly — Booking</div>
+      <div class="tool"><div class="tool-dot"></div>Slack — Client Reporting</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2>Questions we always get.</h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-q">How long before I see results? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Most clients see their first qualified demos within 14 days of campaign launch. We move fast because we front-load the research, not the sending.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Do I need to do anything after onboarding? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Very little. Your job is to show up for the demos we book. We handle list building, copy, sending, qualifying, and booking. You'll get a monthly report and can request changes any time.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What size SaaS companies do you work with? <span class="faq-icon">+</span></button>
+        <div class="faq-a">We work best with early-stage to growth-stage B2B SaaS companies — typically seed to Series B — who have a proven product but need a repeatable outbound engine to scale pipeline.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">How is this different from buying leads? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Bought leads are recycled contacts with no context. We build hand-researched lists, personalize outreach to each prospect, and only book someone who has expressed real interest in a demo.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Can you work with our existing CRM? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Yes. We integrate with HubSpot, Pipedrive, Salesforce, and most major CRMs. All leads are logged, tagged, and routed automatically — no manual data entry.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div style="position:relative;z-index:1;padding:88px 0;text-align:center;">
+  <div class="wrap">
+    <span class="eyebrow reveal">Ready to start?</span>
+    <h2 class="reveal" style="font-size:clamp(28px,4vw,44px);margin-top:14px;">Stop waiting for leads.<br>Let's build your <span class="grad-text">sales machine.</span></h2>
+    <p class="reveal" style="color:var(--muted);font-size:16px;max-width:480px;margin:18px auto 0;line-height:1.65;">DM us on Instagram or send an email. A real person will reply — usually within the same day.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px;" class="reveal">
+      <a href="https://www.instagram.com/weftlead.26" target="_blank" rel="noopener" class="btn-primary">DM on Instagram ↗</a>
+      <a href="why-us.html" class="btn-ghost">Why SaaS Teams Hire Us →</a>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo" style="margin-bottom:14px;display:inline-flex;">
+          <svg class="logo-svg" viewBox="0 0 40 40" fill="none">
+            <defs><linearGradient id="flg" x1="0" y1="40" x2="40" y2="0"><stop offset="0" stop-color="#4183F4"/><stop offset="1" stop-color="#00D4AA"/></linearGradient></defs>
+            <rect x="3" y="21" width="9" height="17" rx="3" transform="rotate(-33 7 29)" fill="url(#flg)" opacity=".8"/>
+            <rect x="15" y="12" width="9" height="26" rx="3" transform="rotate(-33 19 25)" fill="url(#flg)"/>
+            <rect x="25" y="4" width="9" height="22" rx="3" transform="rotate(-33 29 15)" fill="url(#flg)" opacity=".9"/>
+            <circle cx="32" cy="5" r="3.2" fill="#00D4AA"/>
+          </svg>
+          <span style="margin-left:10px;">weftlead</span>
+        </a>
+        <p>B2B SaaS Lead Generation Agency. Khilgaon, Dhaka, Bangladesh.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Our Core Services</a></li>
+          <li><a href="how-we-work.html">How We Work</a></li>
+          <li><a href="why-us.html">Why SaaS Teams Hire Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:weftlead@gmail.com">weftlead@gmail.com</a></li>
+          <li><a href="tel:+8801730954394">+880 1730-954394</a></li>
+          <li><a href="https://facebook.com/weftlead" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.instagram.com/weftlead.26" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Weftlead. All rights reserved.</span>
+      <span>KHILGAON · DHAKA · BANGLADESH</span>
+    </div>
+  </div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>

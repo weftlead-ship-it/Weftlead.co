@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Core Services — Weftlead</title>
+<meta name="description" content="Weftlead's five outbound services for B2B SaaS: ICP Research, Cold Email, LinkedIn Prospecting, Appointment Setting, and CRM Optimization.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+/* SERVICE DETAIL CARDS */
+.service-full {
+  display:grid; grid-template-columns:1fr 1.3fr; gap:52px; align-items:start;
+  padding:64px 0; border-bottom:1px solid var(--line);
+}
+.service-full:last-child { border-bottom:none; }
+.service-full.flip { grid-template-columns:1.3fr 1fr; }
+.service-full.flip .sf-visual { order:-1; }
+.sf-number {
+  font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--muted-2); margin-bottom:12px;
+}
+.sf-text h2 { font-size:clamp(24px,3vw,34px); margin-bottom:16px; }
+.sf-text p { font-size:15px; line-height:1.75; color:var(--muted); margin-bottom:16px; }
+.sf-list { list-style:none; display:flex; flex-direction:column; gap:10px; margin-top:20px; }
+.sf-list li {
+  display:flex; gap:12px; align-items:flex-start;
+  font-size:14.5px; color:var(--text); line-height:1.6;
+}
+.sf-list li::before { content:"→"; color:var(--teal); flex-shrink:0; font-weight:700; }
+.sf-visual {
+  background:var(--panel); border:1px solid var(--line); border-radius:20px;
+  padding:32px; position:relative; overflow:hidden;
+}
+.sf-visual::before {
+  content:""; position:absolute; top:-40px; right:-40px; width:180px; height:180px;
+  border-radius:50%; background:radial-gradient(circle,rgba(0,212,170,.1),transparent 70%);
+  pointer-events:none;
+}
+.sfv-icon {
+  width:56px; height:56px; border-radius:14px; background:var(--grad);
+  display:flex; align-items:center; justify-content:center; margin-bottom:20px;
+}
+.sfv-icon svg { width:28px; height:28px; }
+.sfv-title { font-size:20px; font-weight:700; margin-bottom:10px; }
+.sfv-desc { font-size:14px; color:var(--muted); line-height:1.65; margin-bottom:22px; }
+.sfv-tags { display:flex; flex-wrap:wrap; gap:8px; }
+.sfv-tag {
+  font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:.05em;
+  padding:6px 12px; border-radius:7px; background:rgba(0,212,170,.08);
+  border:1px solid rgba(0,212,170,.15); color:var(--teal);
+}
+
+/* comparison table */
+.compare-table { width:100%; border-collapse:collapse; margin-top:48px; }
+.compare-table th {
+  padding:16px 20px; text-align:left; font-size:13px;
+  font-family:'JetBrains Mono',monospace; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--muted); background:var(--panel); border-bottom:2px solid var(--line);
+}
+.compare-table th:first-child { border-radius:12px 0 0 0; }
+.compare-table th:last-child { border-radius:0 12px 0 0; }
+.compare-table td {
+  padding:16px 20px; font-size:14px; color:var(--muted);
+  border-bottom:1px solid var(--line); vertical-align:top;
+  background:var(--panel);
+}
+.compare-table tr:hover td { background:var(--panel-2); }
+.compare-table .yes { color:var(--teal); font-weight:600; }
+.compare-table .no { color:#e05555; }
+.compare-table .service-name { color:var(--text); font-weight:600; }
+
+/* how it integrates */
+.integration-strip {
+  display:flex; align-items:center; justify-content:center; gap:0; margin-top:52px;
+  flex-wrap:wrap;
+}
+.int-step {
+  text-align:center; padding:0 20px; flex:1; min-width:100px;
+}
+.int-step .int-num {
+  width:42px; height:42px; border-radius:50%; background:var(--grad);
+  color:#040811; font-weight:800; font-size:16px;
+  display:flex; align-items:center; justify-content:center; margin:0 auto 12px;
+}
+.int-step .int-label { font-size:13px; font-weight:600; color:var(--text); }
+.int-arrow {
+  color:var(--teal); font-size:22px; flex-shrink:0; opacity:.5;
+}
+
+@media (max-width:860px) {
+  .service-full, .service-full.flip { grid-template-columns:1fr; }
+  .service-full.flip .sf-visual { order:0; }
+  .compare-table { display:block; overflow-x:auto; }
+}
+</style>
+</head>
+<body>
+<canvas id="netCanvas"></canvas>
+
+<header id="mainHeader">
+  <nav>
+    <a href="index.html" class="logo">
+      <svg class="logo-svg" viewBox="0 0 40 40" fill="none">
+        <defs><linearGradient id="lg" x1="0" y1="40" x2="40" y2="0">
+          <stop offset="0" stop-color="#4183F4"/><stop offset="1" stop-color="#00D4AA"/>
+        </linearGradient></defs>
+        <rect x="3" y="21" width="9" height="17" rx="3" transform="rotate(-33 7 29)" fill="url(#lg)" opacity=".8"/>
+        <rect x="15" y="12" width="9" height="26" rx="3" transform="rotate(-33 19 25)" fill="url(#lg)"/>
+        <rect x="25" y="4" width="9" height="22" rx="3" transform="rotate(-33 29 15)" fill="url(#lg)" opacity=".9"/>
+        <circle cx="32" cy="5" r="3.2" fill="#00D4AA"/>
+      </svg>
+      weftlead
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html" class="active">Services</a></li>
+      <li><a href="how-we-work.html">How We Work</a></li>
+      <li><a href="why-us.html">Why Us</a></li>
+    </ul>
+    <a href="https://www.instagram.com/weftlead.26" target="_blank" rel="noopener" class="nav-dm">DM US ↗</a>
+  </nav>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow reveal">Our Core Services</span>
+    <h1 class="reveal">Five systems.<br><span class="grad-text">One outbound engine.</span></h1>
+    <p class="reveal">We don't sell tactics in isolation. Each service is engineered to feed the next — from the moment we identify your ideal customer to the moment a qualified demo lands in your calendar.</p>
+    <div class="badges stagger">
+      <div class="badge"><span class="tick">✓</span>ICP Research</div>
+      <div class="badge"><span class="tick">✓</span>Cold Email</div>
+      <div class="badge"><span class="tick">✓</span>LinkedIn Prospecting</div>
+      <div class="badge"><span class="tick">✓</span>Appointment Setting</div>
+      <div class="badge"><span class="tick">✓</span>CRM Optimization</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW THEY CONNECT -->
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">How the services connect</span>
+      <h2>Each service feeds the next.</h2>
+      <p>This isn't a menu of unrelated tactics. It's a system — and every part has a job to do before passing the baton to the next.</p>
+    </div>
+    <div class="integration-strip reveal">
+      <div class="int-step"><div class="int-num">1</div><div class="int-label">ICP Research</div></div>
+      <div class="int-arrow">→</div>
+      <div class="int-step"><div class="int-num">2</div><div class="int-label">Cold Email</div></div>
+      <div class="int-arrow">→</div>
+      <div class="int-step"><div class="int-num">3</div><div class="int-label">LinkedIn</div></div>
+      <div class="int-arrow">→</div>
+      <div class="int-step"><div class="int-num">4</div><div class="int-label">Appointment Setting</div></div>
+      <div class="int-arrow">→</div>
+      <div class="int-step"><div class="int-num">5</div><div class="int-label">CRM Optimization</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE DETAILS -->
+<section class="section">
+  <div class="wrap">
+
+    <!-- 01 -->
+    <div class="service-full reveal">
+      <div class="sf-text">
+        <div class="sf-number">Service 01</div>
+        <span class="eyebrow">ICP Research & Targeting</span>
+        <h2>Find exactly who your ideal customers are.</h2>
+        <p>Most outbound fails because it starts with the wrong list. We begin by building a precise profile of your ideal customer — not based on guesswork, but on firmographics, buying intent signals, and the traits shared by your best existing customers.</p>
+        <p>Every account on our list is there for a reason. Every contact is verified and decision-maker level. Nothing leaves the research phase without clearing our fit criteria.</p>
+        <ul class="sf-list">
+          <li>Firmographic targeting — company size, industry, tech stack, revenue stage</li>
+          <li>Buying intent signals from third-party data sources</li>
+          <li>Decision-maker identification by title, seniority, and buying authority</li>
+          <li>Contact data verification — email, LinkedIn, phone</li>
+          <li>ICP scoring model built from your existing customer data</li>
+        </ul>
+      </div>
+      <div class="sf-visual">
+        <div class="sfv-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#040811" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="#040811" stroke-width="2"/><circle cx="12" cy="12" r="1.5" fill="#040811"/></svg></div>
+        <div class="sfv-title">ICP Research & Targeting</div>
+        <div class="sfv-desc">We map your perfect buyer before a single email is sent — so every contact in your pipeline has a genuine reason to care about your product.</div>
+        <div class="sfv-tags">
+          <span class="sfv-tag">Apollo.io</span>
+          <span class="sfv-tag">Clay</span>
+          <span class="sfv-tag">Sales Navigator</span>
+          <span class="sfv-tag">Intent Data</span>
+          <span class="sfv-tag">Custom Scoring</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 02 -->
+    <div class="service-full flip reveal">
+      <div class="sf-text">
+        <div class="sf-number">Service 02</div>
+        <span class="eyebrow">Cold Email Outreach</span>
+        <h2>High-converting, personalized email campaigns.</h2>
+        <p>Cold email works when it reads like a person wrote it — not a sequence. We write multi-touch campaigns personalized to each prospect's company, role, and situation. Subject lines that get opened. First lines that earn the scroll. CTAs that get replied to.</p>
+        <p>We own deliverability, domain reputation, and everything in between so your emails land in the primary inbox, not spam.</p>
+        <ul class="sf-list">
+          <li>3–5 email sequence per ICP persona</li>
+          <li>Hyper-personalized first lines using prospect-specific research</li>
+          <li>A/B tested subject lines and CTAs</li>
+          <li>Domain warm-up and deliverability management</li>
+          <li>Reply handling — we manage conversations until demo is booked</li>
+        </ul>
+      </div>
+      <div class="sf-visual">
+        <div class="sfv-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="#040811" stroke-width="2"/><path d="M3 6L12 13L21 6" stroke="#040811" stroke-width="2"/></svg></div>
+        <div class="sfv-title">Cold Email Outreach</div>
+        <div class="sfv-desc">Sequences that sound like a person — because that's what gets replies from decision-makers who receive 50 cold emails a day.</div>
+        <div class="sfv-tags">
+          <span class="sfv-tag">Instantly</span>
+          <span class="sfv-tag">Lemlist</span>
+          <span class="sfv-tag">Smartlead</span>
+          <span class="sfv-tag">Copywriting</span>
+          <span class="sfv-tag">A/B Testing</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 03 -->
+    <div class="service-full reveal">
+      <div class="sf-text">
+        <div class="sf-number">Service 03</div>
+        <span class="eyebrow">LinkedIn Prospecting</span>
+        <h2>Direct access to key decision-makers.</h2>
+        <p>LinkedIn is where B2B decisions are made — but most people use it wrong. We run structured LinkedIn outreach campaigns that get connection requests accepted, messages opened, and conversations started with the people who actually control the budget.</p>
+        <p>No mass-blast spray-and-pray. Every message is tailored to the person, their company, and the conversation they're already having on their feed.</p>
+        <ul class="sf-list">
+          <li>LinkedIn Sales Navigator-powered prospect lists</li>
+          <li>Personalized connection request and follow-up sequences</li>
+          <li>Profile optimization to increase trust before first contact</li>
+          <li>Content engagement strategy to warm prospects before outreach</li>
+          <li>Conversation management through to demo booking</li>
+        </ul>
+      </div>
+      <div class="sf-visual">
+        <div class="sfv-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" stroke="#040811" stroke-width="2"/><path d="M8 17V10M8 7v.1M12 17v-4.5c0-1.5 1.5-2.5 3-2 1 .3 1 1.3 1 2V17" stroke="#040811" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="sfv-title">LinkedIn Prospecting</div>
+        <div class="sfv-desc">Outreach that earns a reply from decision-makers — not a block or an ignore — because it's built around what they actually care about.</div>
+        <div class="sfv-tags">
+          <span class="sfv-tag">Sales Navigator</span>
+          <span class="sfv-tag">Dux-Soup</span>
+          <span class="sfv-tag">Expandi</span>
+          <span class="sfv-tag">Profile Optimization</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 04 -->
+    <div class="service-full flip reveal">
+      <div class="sf-text">
+        <div class="sf-number">Service 04</div>
+        <span class="eyebrow">Appointment Setting</span>
+        <h2>We fill your calendar with high-intent meetings.</h2>
+        <p>Appointment setting is where most agencies drop the ball — they hand you a "reply" and call it a lead. We don't. We manage the entire conversation from first reply to booked demo, ensuring every meeting on your calendar is with someone who has genuine intent and meets your qualification criteria.</p>
+        <p>Your AE shows up to a call that's already been warmed, qualified, and briefed. No more wasted demos.</p>
+        <ul class="sf-list">
+          <li>Full conversation management from first reply to booking</li>
+          <li>Lead qualification against your defined criteria before booking</li>
+          <li>Calendar integration with your scheduling tool (Calendly, Cal.com, etc.)</li>
+          <li>Pre-call brief sent to your AE with context and qualification notes</li>
+          <li>No-show follow-up and reschedule management</li>
+        </ul>
+      </div>
+      <div class="sf-visual">
+        <div class="sfv-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" stroke="#040811" stroke-width="2"/><path d="M16 2v4M8 2v4M3 10h18" stroke="#040811" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="15" r="2" fill="#040811"/></svg></div>
+        <div class="sfv-title">Appointment Setting</div>
+        <div class="sfv-desc">Qualified demos — not just "interested" replies — directly on your calendar, with full context for every call.</div>
+        <div class="sfv-tags">
+          <span class="sfv-tag">Calendly</span>
+          <span class="sfv-tag">Cal.com</span>
+          <span class="sfv-tag">Lead Qualification</span>
+          <span class="sfv-tag">Pre-call Briefs</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 05 -->
+    <div class="service-full reveal">
+      <div class="sf-text">
+        <div class="sf-number">Service 05</div>
+        <span class="eyebrow">CRM Optimization</span>
+        <h2>A streamlined process for maximum efficiency.</h2>
+        <p>An outbound system is only as good as the CRM behind it. We set up and optimize your CRM so every lead is captured, tagged, routed, and followed up — automatically. No data gaps, no leads falling through cracks, no manual entry.</p>
+        <p>We integrate with your existing stack and build pipelines and automation that match your actual sales process — not a generic template.</p>
+        <ul class="sf-list">
+          <li>CRM setup and pipeline configuration (HubSpot, Pipedrive, Salesforce)</li>
+          <li>Lead tagging and routing automation</li>
+          <li>Outbound activity logging directly from sequences</li>
+          <li>Custom reporting dashboards — source, cost per demo, conversion rates</li>
+          <li>Ongoing CRM hygiene and process optimization</li>
+        </ul>
+      </div>
+      <div class="sf-visual">
+        <div class="sfv-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="8" width="18" height="12" rx="2" stroke="#040811" stroke-width="2"/><path d="M8 8V6a2 2 0 012-2h4a2 2 0 012 2v2" stroke="#040811" stroke-width="2"/><path d="M12 12v4M10 14h4" stroke="#040811" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="sfv-title">CRM Optimization</div>
+        <div class="sfv-desc">A CRM that actually captures your pipeline — so no lead goes cold because it fell through a gap in the process.</div>
+        <div class="sfv-tags">
+          <span class="sfv-tag">HubSpot</span>
+          <span class="sfv-tag">Pipedrive</span>
+          <span class="sfv-tag">Salesforce</span>
+          <span class="sfv-tag">Automation</span>
+          <span class="sfv-tag">Reporting</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="section-alt" style="position:relative;z-index:1;padding:80px 0;text-align:center;">
+  <div class="wrap">
+    <span class="eyebrow reveal">Ready to get started?</span>
+    <h2 class="reveal" style="font-size:clamp(26px,3.8vw,40px);margin-top:14px;">See how all five services<br>work together as <span class="grad-text">one system.</span></h2>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:32px;" class="reveal">
+      <a href="how-we-work.html" class="btn-primary">See How We Work →</a>
+      <a href="https://www.instagram.com/weftlead.26" target="_blank" rel="noopener" class="btn-ghost">DM US on Instagram ↗</a>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo" style="margin-bottom:14px;display:inline-flex;">
+          <svg class="logo-svg" viewBox="0 0 40 40" fill="none">
+            <defs><linearGradient id="flg" x1="0" y1="40" x2="40" y2="0"><stop offset="0" stop-color="#4183F4"/><stop offset="1" stop-color="#00D4AA"/></linearGradient></defs>
+            <rect x="3" y="21" width="9" height="17" rx="3" transform="rotate(-33 7 29)" fill="url(#flg)" opacity=".8"/>
+            <rect x="15" y="12" width="9" height="26" rx="3" transform="rotate(-33 19 25)" fill="url(#flg)"/>
+            <rect x="25" y="4" width="9" height="22" rx="3" transform="rotate(-33 29 15)" fill="url(#flg)" opacity=".9"/>
+            <circle cx="32" cy="5" r="3.2" fill="#00D4AA"/>
+          </svg>
+          <span style="margin-left:10px;">weftlead</span>
+        </a>
+        <p>B2B SaaS Lead Generation Agency. Khilgaon, Dhaka, Bangladesh.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Our Core Services</a></li>
+          <li><a href="how-we-work.html">How We Work</a></li>
+          <li><a href="why-us.html">Why SaaS Teams Hire Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:weftlead@gmail.com">weftlead@gmail.com</a></li>
+          <li><a href="tel:+8801730954394">+880 1730-954394</a></li>
+          <li><a href="https://facebook.com/weftlead" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.instagram.com/weftlead.26" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Weftlead. All rights reserved.</span>
+      <span>KHILGAON · DHAKA · BANGLADESH</span>
+    </div>
+  </div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>
